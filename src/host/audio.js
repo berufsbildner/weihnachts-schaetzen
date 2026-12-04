@@ -8,9 +8,16 @@ import { SONGS, chordTones } from './songs.js';
 const MUSIC_GAIN = .32, DUCK = .12;
 
 class Sound {
-  constructor() { this.ctx = null; this._muted = false; this.music = null; }
-  get muted() { return this._muted; }
-  set muted(m) { this._muted = m; if (this.mus) this.mus.gain.setTargetAtTime(m ? 0 : this.musLevel(), this.now(), .08); }
+  // music and sound effects are switched separately: _muted = music off, fxMuted = effects off (both remembered)
+  constructor() {
+    this.ctx = null; this.music = null;
+    this._muted = localStorage.getItem('bbx-xmas-music') === 'off'; this.fxMuted = localStorage.getItem('bbx-xmas-fx') === 'off';
+  }
+  get musicMuted() { return this._muted; }
+  set musicMuted(m) { this._muted = m; localStorage.setItem('bbx-xmas-music', m ? 'off' : 'on'); if (this.mus) this.mus.gain.setTargetAtTime(m ? 0 : this.musLevel(), this.now(), .08); }
+  setFxMuted(m) { this.fxMuted = m; localStorage.setItem('bbx-xmas-fx', m ? 'off' : 'on'); }
+  get muted() { return this._muted && this.fxMuted; }
+  set muted(m) { this.musicMuted = m; this.setFxMuted(m); }
   unlock() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
     try {
@@ -27,12 +34,14 @@ class Sound {
       this.startMusic();
     } catch { this.ctx = null; }
   }
-  get ok() { return this.ctx && !this.muted && this.ctx.state === 'running'; }
+  // music notes (dest = music bus) only depend on the music switch (its bus gain), effects on the effects switch
+  can(dest) { return dest && dest === this.mus ? !!this.ctx && this.ctx.state === 'running' : this.ok; }
+  get ok() { return this.ctx && !this.fxMuted && this.ctx.state === 'running'; }
   now() { return this.ctx.currentTime; }
 
   // a tone: partials [[ratio, gain]], exponential decay
   tone(f, { t = 0, dur = .8, gain = .2, partials = [[1, 1]], type = 'sine', attack = .004, at = null, dest = null } = {}) {
-    if (!this.ok) return;
+    if (!this.can(dest)) return;
     const c = this.ctx, t0 = at ?? this.now() + t, g = c.createGain();
     g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(gain, t0 + attack); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
     g.connect(dest || this.out);
@@ -42,7 +51,7 @@ class Sound {
     }
   }
   noise({ t = 0, dur = .2, gain = .1, f0 = 800, f1 = 3000, q = .8, type = 'bandpass', at = null, dest = null, decay = false } = {}) {
-    if (!this.ok) return;
+    if (!this.can(dest)) return;
     const c = this.ctx, t0 = at ?? this.now() + t, n = Math.ceil(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
     const s = c.createBufferSource(); s.buffer = b;

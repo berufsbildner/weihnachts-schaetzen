@@ -270,7 +270,10 @@ mainBtn.onclick = doMain;
 otherBtn.onclick = () => { sound.unlock(); if (!game.otherQuestion()) toast('Keine weiteren Fragen übrig'); };
 reopenBtn.onclick = () => game.reopen();
 $('#fsBtn').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); };
-$('#soundBtn').onclick = () => { sound.unlock(); sound.muted = !sound.muted; $('#soundBtn').textContent = sound.muted ? 'Ton aus' : 'Ton an'; };
+const soundLabels = () => { $('#musicBtn').textContent = sound.musicMuted ? 'Musik aus' : 'Musik an'; $('#fxBtn').textContent = sound.fxMuted ? 'Effekte aus' : 'Effekte an'; $('#musicBtn').classList.toggle('off', sound.musicMuted); $('#fxBtn').classList.toggle('off', sound.fxMuted); };
+$('#musicBtn').onclick = () => { sound.unlock(); sound.musicMuted = !sound.musicMuted; soundLabels(); };
+$('#fxBtn').onclick = () => { sound.unlock(); sound.setFxMuted(!sound.fxMuted); soundLabels(); if (!sound.fxMuted) sound.gift(); };
+soundLabels();
 addEventListener('keydown', e => {
   sound.unlock();
   if (pickerOpen()) { if (!e.target.closest?.('dialog')) pickerKey(e); return; }

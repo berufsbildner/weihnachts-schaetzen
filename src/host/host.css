@@ -112,3 +112,4 @@ body.still #bar, body.still #toast { display: none; }
 #eList .who { flex: 1; color: var(--mute); }
 #eList .who.taken { color: var(--ink); }
 #eList button { font-size: 13px; padding: 2px 10px; border-color: var(--tint); color: var(--mute); }
+#bar button.off { color: var(--mute); border-style: dashed; }
