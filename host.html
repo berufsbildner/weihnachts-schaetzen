@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weihnachts-Schätzen · Moderation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-6%20-6%20312%20312%22%20aria-label%3D%22berufsbildner.ch%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M204.1%204.3L297.1%204.9L299.5%2096.4L199.8%2096.3Z%22%20fill%3D%22%2363AF47%22%20fill-opacity%3D%22.1%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M214.8%2027.2L226.1%2012.6M210.9%2049.8L250.3%2010.5M214.9%2067.5L268.4%2011.9M214.2%2085.7L285.7%2013.3M232.0%2086.6L286.6%2032.0M252.9%2088.0L285.3%2055.1M272.4%2086.5L288.3%2072.6%22%20stroke%3D%22%2363AF47%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20d%3D%22M204.9%204.0Q248.7%203.6%20296.9%207.3Q297.2%2051.3%20298.9%2097.6Q250.6%2092.4%20201.1%2093.9Q203.7%2049.6%20204.9%204.0%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M203.5%206.7Q253.1%2011.0%20299.2%206.8Q297.3%2048.8%20298.2%2097.2Q249.9%2093.8%20198.1%2093.2Q201.2%2050.6%20203.5%206.7%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M103.1%20100.2L191.8%20106.5L196.4%20196.1L100.0%20196.6Z%22%20fill%3D%22%23388583%22%20fill-opacity%3D%22.1%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M114.4%20123.6L124.1%20115.4M111.4%20147.4L147.8%20111.4M115.9%20167.2L167.6%20115.3M115.4%20185.6L185.2%20115.9M134.5%20184.8L185.3%20135.2M151.9%20188.8L187.2%20151.7M171.9%20187.7L185.7%20170.6%22%20stroke%3D%22%23388583%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20d%3D%22M103.9%20102.9Q150.5%20106.4%20195.0%20107.1Q199.6%20153.8%20197.2%20196.7Q146.0%20191.9%2099.9%20193.8Q103.0%20152.6%20103.9%20102.9%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M102.0%20103.2Q146.4%20106.9%20190.9%20108.3Q192.3%20152.7%20197.5%20193.1Q146.7%20191.8%2098.5%20197.7Q100.6%20149.4%20102.0%20103.2%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M0.6%20207.2L92.4%20207.2L92.9%20297.3L7.3%20298.4Z%22%20fill%3D%22%230067AD%22%20fill-opacity%3D%22.1%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M13.2%20229.4L27.1%20214.1M12.4%20246.1L44.4%20214.4M15.4%20263.9L63.3%20214.1M12.8%20286.8L87.3%20212.3M34.7%20286.7L88.0%20235.4M49.9%20287.4L88.2%20250.0M70.7%20286.7L87.1%20272.4%22%20stroke%3D%22%230067AD%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20d%3D%22M2.8%20204.4Q48.8%20207.9%2089.5%20208.9Q91.8%20252.4%2090.9%20294.6Q50.3%20297.0%206.2%20295.6Q3.7%20252.4%202.8%20204.4%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M-1.3%20205.2Q44.4%20210.0%2089.8%20208.0Q86.6%20253.2%2089.5%20297.8Q51.9%20297.1%2010.5%20300.9Q8.0%20249.8%20-1.3%20205.2%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body class="host">
+  <div id="stage"><canvas id="paint"></canvas></div>
+  <div id="toast"></div>
+
+  <div id="bar">
+    <button id="mainBtn" class="primary">Spiel starten</button>
+    <button id="otherBtn">Andere Frage</button>
+    <button id="reopenBtn">Wieder öffnen</button>
+    <button id="envSkipBtn" hidden title="Diesen Schritt ohne Umschlag abschliessen">Ohne Umschlag weiter</button>
+    <span id="barInfo"></span>
+    <span id="net" class="net"></span>
+    <span class="spacer"></span>
+    <button id="resetBtn" title="Spiel zurücksetzen (neuer Raumcode)">Neues Spiel</button>
+    <button id="soundBtn" title="Ton an/aus">Ton an</button>
+    <button id="setBtn" title="Einstellungen">Einstellungen</button>
+    <button id="fsBtn" title="Vollbild (F)">Vollbild</button>
+    <button id="creditsBtn" class="mini" title="Credits &amp; Lizenzen">Credits</button>
+  </div>
+
+  <aside id="drawer" hidden>
+    <header><h2>Einstellungen</h2><button id="drawerClose" aria-label="Schliessen">×</button></header>
+    <section>
+      <h3>Mitspielende <small id="pCount"></small></h3>
+      <ul id="pList"></ul>
+      <form id="guestForm"><input id="guestName" maxlength="30" placeholder="Gast ohne Handy (Name)" autocomplete="off"><button>Gast hinzufügen</button></form>
+      <p class="hint">Gäste tippst du hier ein; ihre Schätzung erfasst du während der Eingabe im Feld neben dem Namen.</p>
+    </section>
+    <section>
+      <h3>Fragen <small id="qCount"></small></h3>
+      <p id="qWarn" class="warn" hidden></p>
+      <ol id="qList"></ol>
+      <div class="row"><button id="qAdd">Frage hinzufügen</button><button id="qReset" class="ghost">Standardfragen wiederherstellen</button></div>
+    </section>
+    <section>
+      <h3>Umschläge <small id="eCount"></small></h3>
+      <ul id="eList"></ul>
+      <p class="hint">Fehlgriff? «Zurücknehmen» gibt den Umschlag wieder frei; in der laufenden Runde wird dann neu gewählt.</p>
+    </section>
+    <section>
+      <h3>Spiel</h3>
+      <p class="hint">Raum <b class="code"></b> · Spielstand wird laufend im Browser gespeichert.</p>
+      <button id="newGame" class="danger">Neues Spiel …</button>
+      <p class="hint"><a href="#" id="creditsLink">Credits &amp; Lizenzen</a> · <span id="fps"></span></p>
+    </section>
+  </aside>
+
+  <div id="picker" hidden role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+    <div class="pk-box">
+      <header><p class="pk-kick" id="pkKick"></p><h2 id="pkTitle">Umschlag wählen</h2><p class="pk-hint" id="pkHint">Klicken oder Nummer tippen und Enter drücken.</p></header>
+      <div id="pkGrid"></div>
+      <footer><span id="pkTyped" class="pk-typed"></span><span class="spacer"></span><button id="pkSkip">Überspringen</button><button id="pkCancel">Abbrechen</button></footer>
+    </div>
+  </div>
+
+  <dialog id="credits">
+    <h2>Credits</h2>
+    <ul>
+      <li>Stil «Stick-figure Explainer» (Nr. 18) und Strichfiguren-Engine (Skelett, Federn, Händehalten) aus <b>Lemo-Opuscar</b> von Lemomo (LemoLab) – Code unter MIT (<code>src/engine/</code>)</li>
+      <li>Netzwerk: <b>PeerJS</b> – MIT</li>
+      <li>QR-Code: <b>node-qrcode</b> – MIT</li>
+      <li>Schrift: <b>Jost</b> (The Jost Project Authors, via Fontsource) – SIL Open Font License 1.1</li>
+      <li>Töne und Musik: in Web Audio synthetisiert, keine Samples; Melodien «Jingle Bells», «We Wish You a Merry Christmas», «Deck the Halls» (gemeinfrei)</li>
+      <li>Piktogramme der Gutschein-Kuverts: berufsbildner.ch, eigene Gestaltung</li>
+    </ul>
+    <form method="dialog"><button>Schliessen</button></form>
+  </dialog>
+
+  <div id="loading">
+    <div class="box">
+      <h1>Weihnachts-Schätzen</h1>
+      <p id="loadMsg">Lädt …</p>
+      <div class="progress"><i id="loadBar"></i></div>
+    </div>
+  </div>
+  <script type="module" src="./src/host/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+// Default questions (researched list from the brief). Stored and edited by the host in localStorage.
+export const DEFAULT_QUESTIONS = [
+  ['Wie viele Menschen leben in der Schweiz?', 9127100, 'Personen', 'BFS, Stand Ende 2025'],
+  ['Wie viele Jahre ist es her, seit «Stille Nacht, heilige Nacht» zum ersten Mal gesungen wurde?', 208, 'Jahre', 'Uraufführung am 24.12.1818 in Oberndorf bei Salzburg'],
+  ['Am Niesen im Berner Oberland, über dem Thunersee, führt neben der Standseilbahn die längste Treppe der Welt hoch. Wie viele Stufen hat sie?', 11674, 'Stufen', 'Guinness World Records / Niesenbahn'],
+  ['Wie viele Herzen hat ein Oktopus?', 3, 'Herzen', 'zwei für die Kiemen, eines für den Körper'],
+  ['Wie viele LEDs funkeln in «Lucy», der Weihnachtsbeleuchtung an der Zürcher Bahnhofstrasse?', 23000, 'LEDs', 'SRF (rund 11\'500 Kristalle, 23\'000 LEDs)'],
+  ['Wie viele Gramm Schokolade isst eine Person in der Schweiz im Schnitt pro Jahr?', 10300, 'Gramm', 'Chocosuisse: 10,3 kg pro Kopf (Wert 2025)'],
+  ['Wie viele Kilometer markierte Wanderwege gibt es in der Schweiz?', 65000, 'km', 'Schweizer Wanderwege: über 65\'000 km'],
+  ['Wie viele Christbäume werden in der Schweiz jedes Jahr verkauft?', 1300000, 'Christbäume', 'Wald Schweiz: 1,2 bis 1,4 Millionen pro Jahr (Schätzung)'],
+  ['Wie viele Jahre wächst eine Nordmanntanne, bis sie als 2-Meter-Christbaum in der Stube steht?', 10, 'Jahre', 'Faustregel der Christbaum-Produzenten: rund 8 bis 12 Jahre'],
+  ['Wie lang ist die Chinesische Mauer mit allen ihren Abschnitten?', 21196, 'km', 'Staatliche Vermessung China, 2012'],
+  ['Wie viele Tasten hat ein Klavier?', 88, 'Tasten', '52 weisse, 36 schwarze'],
+  ['Wie viele Zentimeter kann die schnellste Bambusart an einem einzigen Tag wachsen?', 91, 'cm', 'Guinness World Records: bis zu 91 cm in 24 Stunden'],
+  ['Wie viele Stunden pro Tag schläft ein Koala?', 20, 'Stunden', 'je nach Quelle 18 bis 22 Stunden'],
+  ['Wie weit ist es von Zürich zum Nordpol – Luftlinie?', 4753, 'km', 'berechnet (WGS84, Zürich HB)'],
+  ['Wie viele Kinderbriefe an Christkind und Samichlaus hat die Schweizerische Post im letzten Advent beantwortet?', 31034, 'Briefe', 'Die Post (via swissinfo/Blick): 60 % kamen aus der Romandie, je 20 % aus der Deutschschweiz und dem Tessin'],
+  ['An ihrem Rekordtag im letzten Dezember verarbeitete die Post so viele Pakete wie nie zuvor. Wie viele?', 1300000, 'Pakete', 'Die Post (Rekordtag 2. Dezember 2025)'],
+  ['Wie viele Lehrverträge wurden in der Schweiz bis Ende August 2026 abgeschlossen?', 76000, 'Lehrverträge', 'SBFI, 17.09.2026'],
+  ['Wie lang ist der Gotthard-Basistunnel, der längste Eisenbahntunnel der Welt?', 57104, 'Meter', 'AlpTransit Gotthard: 57,1 km'],
+  ['Auf welcher Höhe liegt das Jungfraujoch, der höchste Bahnhof Europas?', 3454, 'm ü. M.', 'Jungfraubahnen'],
+].map(([text, answer, unit, note], i) => ({ id: 'q' + (i + 1), text, answer, unit, note }));

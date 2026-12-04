@@ -1,0 +1,25 @@
+{
+  "name": "weihnachts-schaetzen-stick",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "vite build",
+    "preview": "vite preview --port 4174",
+    "peer": "peerjs --port 9000",
+    "bg": "node tests/make-bg.mjs",
+    "test": "node tests/playtest.mjs",
+    "test:13": "node tests/playtest13.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jost": "^5.2.0",
+    "peerjs": "^1.5.5",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "peer": "^1.0.2",
+    "playwright": "^1.65.2",
+    "vite": "^8.4.1"
+  }
+}

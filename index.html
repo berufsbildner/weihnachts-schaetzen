@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5ECD6">
+  <title>Weihnachts-Schätzen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-6%20-6%20312%20312%22%20aria-label%3D%22berufsbildner.ch%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M204.1%204.3L297.1%204.9L299.5%2096.4L199.8%2096.3Z%22%20fill%3D%22%2363AF47%22%20fill-opacity%3D%22.1%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M214.8%2027.2L226.1%2012.6M210.9%2049.8L250.3%2010.5M214.9%2067.5L268.4%2011.9M214.2%2085.7L285.7%2013.3M232.0%2086.6L286.6%2032.0M252.9%2088.0L285.3%2055.1M272.4%2086.5L288.3%2072.6%22%20stroke%3D%22%2363AF47%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20d%3D%22M204.9%204.0Q248.7%203.6%20296.9%207.3Q297.2%2051.3%20298.9%2097.6Q250.6%2092.4%20201.1%2093.9Q203.7%2049.6%20204.9%204.0%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M203.5%206.7Q253.1%2011.0%20299.2%206.8Q297.3%2048.8%20298.2%2097.2Q249.9%2093.8%20198.1%2093.2Q201.2%2050.6%20203.5%206.7%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M103.1%20100.2L191.8%20106.5L196.4%20196.1L100.0%20196.6Z%22%20fill%3D%22%23388583%22%20fill-opacity%3D%22.1%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M114.4%20123.6L124.1%20115.4M111.4%20147.4L147.8%20111.4M115.9%20167.2L167.6%20115.3M115.4%20185.6L185.2%20115.9M134.5%20184.8L185.3%20135.2M151.9%20188.8L187.2%20151.7M171.9%20187.7L185.7%20170.6%22%20stroke%3D%22%23388583%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20d%3D%22M103.9%20102.9Q150.5%20106.4%20195.0%20107.1Q199.6%20153.8%20197.2%20196.7Q146.0%20191.9%2099.9%20193.8Q103.0%20152.6%20103.9%20102.9%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M102.0%20103.2Q146.4%20106.9%20190.9%20108.3Q192.3%20152.7%20197.5%20193.1Q146.7%20191.8%2098.5%20197.7Q100.6%20149.4%20102.0%20103.2%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M0.6%20207.2L92.4%20207.2L92.9%20297.3L7.3%20298.4Z%22%20fill%3D%22%230067AD%22%20fill-opacity%3D%22.1%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M13.2%20229.4L27.1%20214.1M12.4%20246.1L44.4%20214.4M15.4%20263.9L63.3%20214.1M12.8%20286.8L87.3%20212.3M34.7%20286.7L88.0%20235.4M49.9%20287.4L88.2%20250.0M70.7%20286.7L87.1%20272.4%22%20stroke%3D%22%230067AD%22%20stroke-width%3D%2214%22%2F%3E%3Cpath%20d%3D%22M2.8%20204.4Q48.8%20207.9%2089.5%20208.9Q91.8%20252.4%2090.9%20294.6Q50.3%20297.0%206.2%20295.6Q3.7%20252.4%202.8%20204.4%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3Cpath%20d%3D%22M-1.3%20205.2Q44.4%20210.0%2089.8%20208.0Q86.6%20253.2%2089.5%20297.8Q51.9%20297.1%2010.5%20300.9Q8.0%20249.8%20-1.3%20205.2%22%20stroke%3D%22%2324242C%22%20stroke-width%3D%229%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body class="player">
+  <div id="bg"></div>
+  <header>
+    <div class="logo-card" id="logo"></div>
+    <h1>Weihnachts-Schätzen</h1>
+    <span id="conn" class="conn">…</span>
+  </header>
+
+  <main>
+    <section id="sJoin" class="paper" hidden>
+      <h2>Raum betreten</h2>
+      <p>Gib den 4-stelligen Code von der Leinwand ein.</p>
+      <form id="joinForm"><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" aria-label="Raumcode"><button class="btn">Weiter</button></form>
+    </section>
+
+    <section id="sName" class="paper" hidden>
+      <h2>Wie heisst du?</h2>
+      <p>Nur dein Name, kein Konto, kein Login.</p>
+      <form id="nameForm"><input id="nameIn" maxlength="30" autocomplete="given-name" enterkeyhint="go" placeholder="Vorname" aria-label="Name"><button class="btn">Mitmachen</button></form>
+    </section>
+
+    <section id="sWait" class="paper" hidden>
+      <h2 id="waitTitle"></h2>
+      <p id="waitText"></p>
+      <button id="renameBtn" class="link">Namen ändern</button>
+    </section>
+
+    <section id="sGuess" class="paper" hidden>
+      <p class="round" id="roundLbl"></p>
+      <h2 id="qText"></h2>
+      <form id="guessForm" autocomplete="off">
+        <label for="guessIn" id="unitLbl"></label>
+        <input id="guessIn" inputmode="decimal" enterkeyhint="send" placeholder="Deine Schätzung" aria-describedby="preview">
+        <p id="preview" class="preview">&nbsp;</p>
+        <button class="btn" id="guessBtn">Schätzung senden</button>
+      </form>
+      <p id="savedLbl" class="saved" hidden></p>
+    </section>
+
+    <section id="sInfo" class="paper" hidden>
+      <p class="round" id="infoRound"></p>
+      <h2 id="infoTitle"></h2>
+      <p id="infoText"></p>
+      <p id="infoQ" class="q"></p>
+    </section>
+
+    <section id="sResult" class="paper" hidden>
+      <div id="winBanner" hidden><h2>Du hast gewonnen!</h2><p>Hol dir ein Geschenk vom Tisch.</p></div>
+      <div class="env-card" hidden><img alt=""><div><p class="lbl">Dein Umschlag</p><p class="no"></p></div></div>
+      <p class="round" id="resRound"></p>
+      <p class="q" id="resQ"></p>
+      <dl>
+        <div class="wide"><dt>Lösung</dt><dd id="resAns"></dd></div>
+        <div><dt>Deine Schätzung</dt><dd id="resMine"></dd></div>
+        <div><dt>Deine Abweichung</dt><dd id="resDev"></dd></div>
+        <div class="wide"><dt id="resWinLbl">Am nächsten</dt><dd id="resWin"></dd></div>
+      </dl>
+    </section>
+
+    <section id="sFinal" class="paper" hidden>
+      <h2>Frohe Weihnachten!</h2>
+      <p id="finalText"></p>
+      <div class="env-card" hidden><img alt=""><div><p class="lbl">Dein Umschlag</p><p class="no"></p></div></div>
+      <ol id="finalList"></ol>
+    </section>
+
+    <section id="sRemoved" class="paper" hidden>
+      <h2>Nicht mehr im Spiel</h2>
+      <p>Die Moderation hat dich aus dem Spiel genommen.</p>
+      <button id="rejoinBtn" class="btn">Wieder mitmachen</button>
+    </section>
+  </main>
+  <canvas id="confetti"></canvas>
+  <script type="module" src="./src/player/main.js"></script>
+</body>
+</html>
